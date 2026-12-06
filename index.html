@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+ MAPA DEL ARCHIVO  (busca estos títulos con Ctrl+F)
+======================================================================
+ PARTE 1 · CSS    → colores, tamaños y aspecto. Empieza en "VARIABLES".
+ PARTE 2 · HTML   → estructura de la página (cabecera, portada, pie).
+ PARTE 3 · DATOS  → TODO EL CONTENIDO: cuerpos, unidades, textos y fotos.
+                    Es la sección que más vas a tocar.
+ PARTE 4 · LÓGICA → JavaScript que construye la página con los datos.
+
+
+ FOTOS: crea una carpeta  img/  junto a este archivo y escribe la ruta
+ en la PARTE 3, por ejemplo:  foto: "img/geo.jpg"
+======================================================================
+-->
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Cuerpos Policiales y Militares de España</title>
+ <meta name="description" content="Guía de los cuerpos policiales y las Fuerzas Armadas de España y sus unidades.">
+ <style>
+/* ======================================================================
+  PARTE 1 · CSS (estilos)
+  ====================================================================== */
+
+
+/* =====================================================================
+  (PARTE 1)
+  Cambia los colores y tamaños en la sección "VARIABLES" y se aplicará
+  en toda la web. Cada cuerpo usa su propio color (se define en la PARTE 3).
+  ===================================================================== */
+
+
+/* ---------------------- VARIABLES ---------------------- */
+:root {
+ --fondo: #f3f4f7;
+ --tarjeta: #ffffff;
+ --texto: #1c2230;
+ --texto-suave: #5b6478;
+ --borde: #dde1e9;
+ --principal: #1c2b4a;       /* cabecera y portada */
+ --radio: 12px;
+ --sombra: 0 2px 10px rgba(20, 30, 60, 0.08);
+ --ancho-max: 1150px;
+}
+
+
+/* ---------------------- BASE ---------------------- */
+* { box-sizing: border-box; }
+
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+
+body {
+ margin: 0;
+ font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+ background: var(--fondo);
+ color: var(--texto);
+ line-height: 1.55;
+}
+
+
+img { max-width: 100%; display: block; }
+
+
+.contenedor {
+ max-width: var(--ancho-max);
+ margin: 0 auto;
+ padding: 0 20px;
+}
+
+
+/* ---------------------- CABECERA ---------------------- */
+.cabecera {
+ position: sticky;
+ top: 0;
+ z-index: 10;
+ background: var(--principal);
+ color: #fff;
+ box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+
+.cabecera__interior {
+ display: flex;
+ align-items: center;
+ gap: 24px;
+ min-height: 56px;
+}
+
+
+.cabecera__logo {
+ color: #fff;
+ font-weight: 700;
+ text-decoration: none;
+ white-space: nowrap;
+}
+
+
+.menu {
+ display: flex;
+ gap: 4px;
+ overflow-x: auto;           /* en móvil se desliza horizontalmente */
+ scrollbar-width: none;
+}
+.menu::-webkit-scrollbar { display: none; }
+
+
+.menu a {
+ color: #cfd6e6;
+ text-decoration: none;
+ font-size: 0.88rem;
+ padding: 8px 12px;
+ border-radius: 8px;
+ white-space: nowrap;
+}
+.menu a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+
+/* ---------------------- PORTADA ---------------------- */
+.portada {
+ background: linear-gradient(180deg, var(--principal), #2b3f66);
+ color: #fff;
+ padding: 48px 0 32px;
+}
+
+
+.portada h1 {
+ margin: 0 0 10px;
+ font-size: clamp(1.8rem, 4vw, 2.8rem);
+ line-height: 1.15;
+}
+
+
+.portada__texto {
+ margin: 0 0 24px;
+ max-width: 680px;
+ color: #d6dcec;
+ font-size: 1.05rem;
+}
+
+
+.portada__foto {
+ height: 260px;
+ margin-bottom: 24px;
+ border-radius: var(--radio);
+ overflow: hidden;
+}
+.portada__foto img { width: 100%; height: 100%; object-fit: cover; }
+
+
+/* ---------------------- FILTROS ---------------------- */
+.controles {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 12px;
+ align-items: center;
+ justify-content: space-between;
+}
+
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+
+
+.filtro {
+ border: 1px solid rgba(255, 255, 255, 0.35);
+ background: transparent;
+ color: #fff;
+ padding: 8px 16px;
+ border-radius: 999px;
+ font-size: 0.9rem;
+ cursor: pointer;
+}
+.filtro:hover { background: rgba(255, 255, 255, 0.12); }
+.filtro.activo { background: #fff; color: var(--principal); font-weight: 600; }
+
+
+.buscador {
+ flex: 1 1 260px;
+ max-width: 420px;
+ padding: 10px 14px;
+ border: 0;
+ border-radius: 999px;
+ font-size: 0.95rem;
+}
+
+
+/* ---------------------- GRUPOS ---------------------- */
+.grupo { padding: 40px 0 8px; }
+.grupo[hidden] { display: none; }
+
+
+.grupo__titulo { margin: 0 0 6px; font-size: 1.7rem; }
+.grupo__nota { margin: 0 0 18px; color: var(--texto-suave); }
+
+
+.grupo__contenido { display: grid; gap: 28px; margin-top: 18px; }
+
+
+/* ---------------------- CUERPO (tarjeta grande) ---------------------- */
+.cuerpo {
+ --acento: #1d3f91;              /* se sobrescribe desde la PARTE 4 con el color de la PARTE 3 */
+ background: var(--tarjeta);
+ border-radius: var(--radio);
+ box-shadow: var(--sombra);
+ overflow: hidden;
+ border-top: 6px solid var(--acento);
+}
+
+
+.cuerpo__cabecera {
+ display: grid;
+ grid-template-columns: 1fr;
+}
+
+
+.cuerpo__foto { height: 220px; background: #e6e9f0; }
+.cuerpo__foto img { width: 100%; height: 100%; object-fit: cover; }
+
+
+.cuerpo__datos {
+ display: flex;
+ gap: 18px;
+ padding: 22px 24px;
+}
+
+
+.cuerpo__escudo {
+ flex: 0 0 84px;
+ height: 84px;
+ border-radius: 12px;
+ overflow: hidden;
+ background: #e6e9f0;
+}
+.cuerpo__escudo img { width: 100%; height: 100%; object-fit: contain; }
+
+
+.cuerpo__titulo { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+.cuerpo__siglas { color: var(--acento); font-weight: 700; margin-left: 6px; }
+.cuerpo__lema { margin: 2px 0 8px; color: var(--acento); font-weight: 600; font-size: 0.92rem; }
+.cuerpo__descripcion { margin: 0; color: var(--texto-suave); }
+
+
+.cuerpo__unidades { padding: 0 24px 24px; }
+
+
+.cuerpo__subtitulo {
+ margin: 0 0 14px;
+ font-size: 0.8rem;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ color: var(--texto-suave);
+}
+
+
+/* ---------------------- UNIDADES (rejilla de tarjetas) ---------------------- */
+.rejilla {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+ gap: 16px;
+}
+
+
+.unidad {
+ background: var(--fondo);
+ border: 1px solid var(--borde);
+ border-radius: 10px;
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+}
+
+
+.unidad__foto { height: 130px; background: #e6e9f0; }
+.unidad__foto img { width: 100%; height: 100%; object-fit: cover; }
+
+
+.unidad__cuerpo { padding: 12px 14px 14px; }
+
+
+.unidad__siglas {
+ display: inline-block;
+ margin-bottom: 4px;
+ padding: 1px 8px;
+ border-radius: 6px;
+ background: var(--acento);
+ color: #fff;
+ font-size: 0.75rem;
+ font-weight: 700;
+ letter-spacing: 0.03em;
+}
+
+
+.unidad__nombre { margin: 0 0 4px; font-size: 0.98rem; line-height: 1.3; }
+.unidad__descripcion { margin: 0; color: var(--texto-suave); font-size: 0.86rem; }
+
+
+/* ---------------------- HUECO PARA FOTO ---------------------- */
+.hueco-foto {
+ width: 100%;
+ height: 100%;
+ min-height: 60px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ padding: 8px;
+ border: 2px dashed #b4bccd;
+ border-radius: inherit;
+ color: #7b869c;
+ font-size: 0.82rem;
+ background: repeating-linear-gradient(45deg, #eceff5, #eceff5 10px, #e4e8f0 10px, #e4e8f0 20px);
+}
+
+
+/* ---------------------- OTROS ---------------------- */
+.sin-resultados { text-align: center; padding: 40px 0; color: var(--texto-suave); }
+.sin-resultados[hidden] { display: none; }
+
+
+.pie {
+ margin-top: 56px;
+ padding: 24px 0;
+ background: var(--principal);
+ color: #aab4cc;
+ font-size: 0.85rem;
+ text-align: center;
+}
+
+
+/* ---------------------- ESCRITORIO ---------------------- */
+@media (min-width: 800px) {
+ .cuerpo__cabecera { grid-template-columns: 340px 1fr; }
+ .cuerpo__foto { height: auto; min-height: 200px; }
+}
+
+
+ </style>
+</head>
+<body>
+
+
+ <!-- ======================================================================
+      PARTE 2 · HTML (estructura)
+      ====================================================================== -->
+
+
+ <!-- ============ CABECERA Y MENÚ ============ -->
+ <header class="cabecera">
+   <div class="contenedor cabecera__interior">
+     <a href="#inicio" class="cabecera__logo">Cuerpos de España</a>
+     <!-- El menú se rellena solo desde la PARTE 3 (ver PARTE 4) -->
+     <nav class="menu" id="menu" aria-label="Menú de cuerpos"></nav>
+   </div>
+ </header>
+
+
+ <main>
+
+
+   <!-- ============ PORTADA ============ -->
+   <section class="portada" id="inicio">
+     <div class="contenedor">
+       <h1>WIKIDEF: Presentación de los cuerpos nacionales de seguridad y defensa</h1>
+       <p class="portada__texto">
+         Dedicado a todos los hombres y mujeres que visten el uniforme y se dejan la piel en la defensa y seguridad de España.
+       </p>
+
+
+       <!-- Hueco para una imagen grande de portada. Cambia la ruta por la tuya -->
+       <div class="portada__foto">
+         <img src="generalcuerpos.png" alt="Portada">
+         <div class="hueco-foto">Foto de portada aquí</div>
+       </div>
+
+
+       <!-- Filtros y buscador -->
+       <div class="controles">
+         <div class="filtros" role="group" aria-label="Filtrar por tipo">
+           <button class="filtro activo" data-grupo="todos">Todos</button>
+           <button class="filtro" data-grupo="policial">Cuerpos policiales</button>
+           <button class="filtro" data-grupo="militar">Fuerzas Armadas</button>
+         </div>
+         <input type="search" id="buscador" class="buscador"
+                placeholder="Buscar unidad (ej. GEO, antidisturbios, rescate)..."
+                aria-label="Buscar unidad">
+       </div>
+     </div>
+   </section>
+
+
+   <!-- ============ LISTADO (se genera con la PARTE 4) ============ -->
+   <div class="contenedor">
+     <section id="seccion-policial" class="grupo">
+       <h2 class="grupo__titulo">Cuerpos policiales</h2>
+       <div class="grupo__contenido" id="lista-policial"></div>
+     </section>
+
+
+     <section id="seccion-militar" class="grupo">
+       <h2 class="grupo__titulo">Fuerzas Armadas</h2>
+       <p class="grupo__nota">Solo se muestran las unidades de élite y de operaciones especiales.</p>
+       <div class="grupo__contenido" id="lista-militar"></div>
+     </section>
+
+
+     <p id="sin-resultados" class="sin-resultados" hidden>
+       No se ha encontrado ninguna unidad con esa búsqueda.
+     </p>
+   </div>
+
+
+ </main>
+
+
+ <!-- ============ PIE ============ -->
+ <footer class="pie">
+   <div class="contenedor">
+     <p>
+       La información es orientativa y la estructura de los cuerpos cambia con el tiempo.
+       Contrasta los datos con las fuentes oficiales antes de usarlos en un trabajo serio.
+     </p>
+   </div>
+ </footer>
+ <!-- ======================================================================
+      PARTE 3 · DATOS (el contenido de la web)
+      ====================================================================== -->
+ <script>
+/* =====================================================================
+  AQUÍ ESTÁ TODO EL CONTENIDO DE LA WEB
+  ---------------------------------------------------------------------
+  Para añadir, quitar o cambiar algo NO necesitas tocar el HTML, el CSS ni el JS:
+  solo edita esta sección (PARTE 3).
+
+
+  CÓMO PONER FOTOS
+  - Deja  foto: ""  y se mostrará un hueco con el texto "Foto aquí".
+  - Para poner una foto, guárdala en la carpeta  img/  y escribe su ruta:
+        foto: "img/guardia-civil-banner.jpg"
+  - Cada cuerpo tiene 2 huecos:
+        escudo → logo o escudo (cuadrado, se ve pequeño)
+        foto   → imagen grande de cabecera (horizontal, 16:9 va bien)
+  - Cada unidad tiene 1 hueco:  foto  (horizontal, 4:3 o 16:9)
+
+
+  CÓMO AÑADIR UNA UNIDAD
+  - Copia una línea  { nombre: "...", siglas: "...", descripcion: "...", foto: "" },
+    pégala dentro de  unidades: [ ... ]  y cambia los textos.
+
+
+  CÓMO AÑADIR UN CUERPO
+  - Copia un bloque completo { id: "...", ... } y pégalo en el array
+    CUERPOS. El campo  grupo  puede ser "policial" o "militar".
+  ===================================================================== */
+
+
+const CUERPOS = [
+
+
+ /* ===================== CUERPOS POLICIALES ===================== */
+
+
+ {
+   id: "policia-nacional",
+   grupo: "policial",
+   nombre: "Policía Nacional",
+   siglas: "CNP",
+   lema: "Cuerpo Nacional de Policía",
+   color: "#1d3f91",
+   escudo: "logocnp.png",
+   foto: "policianacionalportada.jpg",
+   descripcion:
+     "Cuerpo armado de naturaleza civil dependiente del Ministerio del Interior. " +
+     "Actúa principalmente en capitales de provincia y grandes núcleos urbanos, y tiene " +
+     "competencias exclusivas en documentación (DNI y pasaporte), extranjería, fronteras y " +
+     "control de entrada y salida del territorio.",
+   unidades: [
+     { nombre: "Unidades de Intervención Policial", siglas: "UIP", descripcion: "Antidisturbios. Mantenimiento y restablecimiento del orden público en manifestaciones y eventos deportivos.", foto: "uipcnp.webp" },
+     { nombre: "Grupo Especial de Operaciones", siglas: "GEO", descripcion: "Unidad de élite antiterrorista. Rescate de rehenes, asaltos de alto riesgo y detenciones peligrosas.", foto: "geonacional.jpg" },
+     { nombre: "Unidades de Prevención y Reacción", siglas: "UPR", descripcion: "Patrullas de apoyo y reacción rápida ante incidentes de seguridad ciudadana.", foto: "uprcnp.webp" },
+     { nombre: "TEDAX-NRBQ", siglas: "TEDAX", descripcion: "Desactivación de explosivos y respuesta ante amenazas nucleares, radiológicas, biológicas y químicas.", foto: "tedaxcnp.jpeg" },
+     { nombre: "Unidad de Guías Caninos", siglas: "UGC", descripcion: "Perros adiestrados para detección de drogas y explosivos, y para búsqueda y apoyo operativo.", foto: "guiacaninocnp.webp" },
+     { nombre: "Unidad de Caballería", siglas: "", descripcion: "Patrullas a caballo para vigilancia en parques, grandes eventos y control de multitudes.", foto: "caballeríacnp.jpeg" },
+     { nombre: "Servicio Aéreo (helicópteros)", siglas: "", descripcion: "Apoyo aéreo a operaciones policiales, vigilancia y traslados.", foto: "servicioaereocnp.jpg" },
+     { nombre: "Unidad de Subsuelo y Protección Ambiental", siglas: "USPA", descripcion: "Intervención en alcantarillas, túneles y espacios subterráneos, y protección del entorno.", foto: "subsuelocnp.jpg" },
+     { nombre: "Unidad de Familia y Atención a la Mujer", siglas: "UFAM", descripcion: "Investigación de delitos de violencia de género y doméstica, y delitos contra menores.", foto: "ufamcnp.jpg" },
+     { nombre: "Unidad de Drogas y Crimen Organizado", siglas: "UDYCO", descripcion: "Lucha contra el tráfico de drogas y las organizaciones criminales.", foto: "udycocnp.jpeg" },
+     { nombre: "Unidad de Delincuencia Especializada y Violenta", siglas: "UDEV", descripcion: "Investigación de delitos graves contra las personas y delincuencia organizada violenta.", foto: "udevcnp.avif" },
+     { nombre: "Unidad de Delincuencia Económica y Fiscal", siglas: "UDEF", descripcion: "Investigación de corrupción, blanqueo de capitales y delitos económicos.", foto: "udefcnp.jpg" },
+     { nombre: "Unidad Central de Redes de Inmigración y Falsedades Documentales", siglas: "UCRIF", descripcion: "Persecución de redes de inmigración ilegal, trata de personas y falsificación de documentos.", foto: "ucrif.jpeg" },
+     { nombre: "Brigada de Investigación Tecnológica", siglas: "BIT", descripcion: "Ciberdelincuencia, fraudes online y delitos cometidos a través de internet.", foto: "bitcnp.jpg" },
+     { nombre: "Policía Científica", siglas: "", descripcion: "Inspección ocular, huellas, ADN, balística y análisis forenses para apoyar investigaciones.", foto: "cientifica.jpeg" },
+     { nombre: "Comisaría General de Información", siglas: "", descripcion: "Inteligencia e investigación contra el terrorismo y el extremismo violento.", foto: "informacióncnp.jpg" },
+     { nombre: "Extranjería y Fronteras", siglas: "", descripcion: "Control de fronteras, aeropuertos y puertos, y gestión de la documentación de extranjeros.", foto: "fronterascnp.jpeg" },
+   ],
+ },
+
+
+ {
+   id: "guardia-civil",
+   grupo: "policial",
+   nombre: "Guardia Civil",
+   siglas: "GC",
+   lema: "Instituto armado de naturaleza militar",
+   color: "#1f6b3a",
+   escudo: "guardiacivilsimbolo.jpg",
+   foto: "guardiacivilgala.jpg",
+   descripcion:
+     "Instituto armado de naturaleza militar dependiente de los ministerios del Interior y de Defensa. " +
+     "Su ámbito principal son las zonas rurales y municipios pequeños, además de carreteras, costas, " +
+     "fronteras, puertos, aeropuertos y el medio ambiente.",
+   unidades: [
+     { nombre: "Grupo de Acción Rápida", siglas: "GAR", descripcion: "Unidad especializada en operaciones de alto riesgo, antiterrorismo y misiones en el exterior.", foto: "garfoto-.jpg" },
+     { nombre: "Unidad Especial de Intervención", siglas: "UEI", descripcion: "Unidad de élite para rescate de rehenes, asaltos y detenciones de máximo riesgo.", foto: "ueifoto.jpeg" },
+     { nombre: "Grupos de Reserva y Seguridad", siglas: "GRS", descripcion: "Antidisturbios. Mantenimiento del orden público y refuerzo de la seguridad ciudadana.", foto: "grsgc.png" },
+     { nombre: "Unidad de Seguridad Ciudadana de Comandancia", siglas: "USECIC", descripcion: "Actúa como fuerza de apoyo y respuesta rápida para los puestos y compañías territoriales ante situaciones de mayor riesgo o necesidad operativa.", foto: "usecicfoto.jpg" },
+     { nombre: "Unidad Central Operativa", siglas: "UCO", descripcion: "Investigación de delincuencia organizada, terrorismo, corrupción y delitos de especial gravedad.", foto: "ucogc.webp" },
+     { nombre: "Servicio de Protección de la Naturaleza", siglas: "SEPRONA", descripcion: "Protección del medio ambiente, fauna, flora, caza, pesca, incendios y residuos.", foto: "seprona.jpeg" },
+     { nombre: "Agrupación de Tráfico", siglas: "ATGC", descripcion: "Vigilancia y control del tráfico en las carreteras, y atención a accidentes.", foto: "traficogc.webp" },
+     { nombre: "Grupo de Rescate e Intervención en Montaña", siglas: "GREIM", descripcion: "Rescate y búsqueda de personas en montaña, cuevas y entornos de difícil acceso.", foto: "greimgc.webp" },
+     { nombre: "Grupo Especial de Actividades Subacuáticas", siglas: "GEAS", descripcion: "Buceadores especializados en búsqueda, recuperación de pruebas y rescate bajo el agua.", foto: "geasgc.jpeg" },
+     { nombre: "Servicio Marítimo", siglas: "", descripcion: "Vigilancia de costas y fronteras marítimas, y lucha contra la inmigración ilegal y el narcotráfico por mar.", foto: "servmaritgc.jpeg" },
+     { nombre: "Servicio Aéreo", siglas: "", descripcion: "Helicópteros y aeronaves para vigilancia, rescate, traslados y apoyo a operaciones.", foto: "aereogc.jpeg" },
+     { nombre: "Servicio de Desactivación de Explosivos y Defensa NRBQ", siglas: "SEDEX-NRBQ", descripcion: "Desactivación de artefactos explosivos y defensa frente a amenazas NRBQ.", foto: "nrbqgc.jpg" },
+     { nombre: "Servicio Cinológico y de Remonta", siglas: "", descripcion: "Unidades de perros y de caballos para detección, búsqueda, patrulla y control de multitudes.", foto: "caninosgc.jpeg" },
+     { nombre: "Servicio Fiscal y Fronteras", siglas: "", descripcion: "Control del contrabando, fraude fiscal y tráfico ilícito, incluidas fronteras y puertos.", foto: "fiscalfronterasgc.jpeg" },
+     { nombre: "Servicio de Protección y Seguridad", siglas: "SEPROSE", descripcion: "Protección de personalidades y de infraestructuras e instalaciones sensibles.", foto: "seprosegc.jpeg" },
+     { nombre: "Servicio de Información", siglas: "SIGC", descripcion: "Inteligencia policial y lucha contra el terrorismo y el extremismo.", foto: "sigcgc.jpeg" },
+     { nombre: "Servicio de Criminalística", siglas: "", descripcion: "Laboratorios y análisis científicos: ADN, balística, documentoscopia e informática forense.", foto: "criminalisticagc.jpeg" },
+     { nombre: "Equipos Mujer-Menor", siglas: "EMUME", descripcion: "Investigación de delitos de violencia de género, doméstica y contra menores.", foto: "emume.jpeg" },
+     { nombre: "Grupo de Delitos Telmáticos", siglas: "GDT", descripcion: "Investigación de delitos informáticos y ciberataques de gran importancia.", foto: "gdtgc.webp" },
+     { nombre: "Equipo de Investigación Tecnológica", siglas: "EDITE", descripcion: "Investigación de delitos informáticos y ciberataques a nivel provincial. Estafas informáticas, fraudes en telecomunicaciones, suplantaciones de identidad, extorsiones digitales y otros delitos cometidos a través de internet o redes.", foto: "editegc.jpeg" },
+   ],
+ },
+
+
+ {
+   id: "ertzaintza",
+   grupo: "policial",
+   nombre: "Ertzaintza",
+   siglas: "",
+   lema: "Policía autonómica del País Vasco",
+   color: "#c7202e",
+   escudo: "logoertzaintza.png",
+   foto: "ertzaintza.jpg",
+   descripcion:
+     "Policía integral de la Comunidad Autónoma del País Vasco, dependiente del Departamento de Seguridad " +
+     "del Gobierno Vasco. Asume la seguridad ciudadana, el tráfico y la investigación criminal en Euskadi.",
+   unidades: [
+     { nombre: "Unidad de Brigada Móvil", siglas: "BM", descripcion: "Antidisturbios y apoyo táctico en operaciones de orden público y alto riesgo.", foto: "ertzaintzadisturbio.jpg" },
+     { nombre: "BIZKOR", siglas: "BIZKOR", descripcion: "Cobertura de alta seguridad y apoyo a otras unidades en operativos de riesgo.", foto: "bizkor.jpg" },
+     { nombre: "Berrozi Berezi Taldea", siglas: "BBT", descripcion: "Unidad de élite de operaciones de altísimo riesgo en secuestros y lucha contra el terrorismo.", foto: "bbtpv.jpg" },
+     { nombre: "Unidad de Protección y Seguridad", siglas: "UPS", descripcion: "Protección de cargos públicos y personas amenazadas.", foto: "proteccionsegpv.webp" },
+     { nombre: "Unidad de Vigilancia y Rescate", siglas: "UVR", descripcion: "Secciones marítima, de buceo, de montaña y de helicópteros para rescates y vigilancia.", foto: "rescateert.jpeg" },
+     { nombre: "Unidad de Desactivación de Explosivos", siglas: "TEDAX-NRBQ", descripcion: "Neutralización y análisis de artefactos explosivos.", foto: "tedaxpv.webp" },
+     { nombre: "Unidad Canina", siglas: "UC", descripcion: "Apoyo cinológico: detección de drogas y explosivos, y búsqueda de personas.", foto: "caninapv.jpg" },
+     { nombre: "División de Investigación Criminal", siglas: "DIC", descripcion: "Policía judicial y criminalística: investigación de delitos y apoyo científico-técnico.", foto: "judicialert.jpg" },
+     { nombre: "Tráfico", siglas: "", descripcion: "Unidades territoriales de tráfico: vigilancia y control de las carreteras vascas.", foto: "traficopv.jpg" },
+     { nombre: "Comisarías y Unidades territoriales", siglas: "", descripcion: "Seguridad ciudadana de proximidad en cada territorio histórico.", foto: "patrullasertzaintza.jpg" },
+     { nombre: "Cybertzaintza", siglas: "CYBERTZAINTZA", descripcion: "Organismo de la Ertzaintza encargada de perseguir e investigar ciberdelitos y ciberestafas", foto: "cybertzaintza.jpeg" },
+     { nombre: "Oficina Central de Inteligencia", siglas: "OCI", descripcion: "Organismo de inteligencia de la Ertzaintza encargada de perseguir e investigar delitos de terrorismo y crimen organizado", foto: "ociert.jpg" },
+   ],
+ },
+
+
+ {
+   id: "policia-canaria",
+   grupo: "policial",
+   nombre: "Policía Canaria",
+   siglas: "CGPC",
+   lema: "Cuerpo General de la Policía Canaria",
+   color: "#0b62a8",
+   escudo: "polcanlog.avif",
+   foto: "polisgencan.jpg",
+   descripcion:
+     "Policía autonómica de Canarias, creada por la Ley 2/2008. Se organiza por comisarías insulares " +
+     "y se centra en competencias propias de la Comunidad Autónoma, como la inspección y la protección " +
+     "de edificios e instalaciones, y la colaboración con otros cuerpos.",
+   unidades: [
+     { nombre: "Grupo de Respuesta Operativa", siglas: "GOE", descripcion: "Núcleo de la actividad policial del cuerpo, con diversos grupos especializados.", foto: "goecanaria.jpg" },
+     { nombre: "Grupo Operativo Fiscal", siglas: "", descripcion: "Asistencia a la Administración Tributaria Canaria en inspección y control fiscal.", foto: "judicialcanaria.jpeg" },
+     { nombre: "Grupo de Operaciones Aéreas", siglas: "", descripcion: "Operadora de aeronaves no tripuladas (drones) en apoyo a las demás unidades.", foto: "canariasaerea.jpeg" },
+     { nombre: "Unidad Canina", siglas: "", descripcion: "Perros para detección y apoyo operativo; formados junto a policías locales.", foto: "caninacanarias.jpg" },
+     { nombre: "Grupo de Transporte", siglas: "", descripcion: "Control e inspección del transporte por carretera.", foto: "transportecan.webp" },
+     { nombre: "Grupo de Asuntos Internos", siglas: "", descripcion: "Dentro de la Unidad de Régimen Interior: control y expedientes internos.", foto: "asuntosinternoscan.webp" },
+     { nombre: "Comisarías insulares", siglas: "", descripcion: "Estructura territorial con divisiones de coordinación en cada isla.", foto: "comisariainsular.jpg" },
+   ],
+ },
+
+
+ {
+   id: "policia-foral",
+   grupo: "policial",
+   nombre: "Policía Foral de Navarra",
+   siglas: "",
+   lema: "Nafarroako Foruzaingoa",
+   color: "#8c1d40",
+   escudo: "logopnv.png",
+   foto: "policianavarragen.jpeg",
+   descripcion:
+     "Policía propia de la Comunidad Foral de Navarra, integral y dependiente del Departamento de Interior. " +
+     "Se organiza en áreas, divisiones, brigadas y grupos, además de seis comisarías territoriales.",
+   unidades: [
+     { nombre: "Grupo Operativo de Intervención", siglas: "GOI", descripcion: "Grupos centrales de intervención y apoyo a unidades operativas con especial cualificación.", foto: "goinavarra.png" },
+     { nombre: "Brigada de Protección de Autoridades", siglas: "", descripcion: "Protección de autoridades, con grupos de apoyo y contravigilancias.", foto: "escoltaforal.jpeg" },
+     { nombre: "Unidad Canina", siglas: "", descripcion: "Detección de drogas y sustancias estupefacientes por olfato.", foto: "caninosnavarra.jpeg" },
+     { nombre: "División de Policía Judicial", siglas: "", descripcion: "Brigadas de delitos económicos y contra el patrimonio, contra las personas y contra la salud.", foto: "judicialnavarra.jpeg" },
+     { nombre: "División de Policía Científica", siglas: "", descripcion: "Criminalística de campo y laboratorio.", foto: "cientifnavarra.jpeg" },
+     { nombre: "División de Información", siglas: "", descripcion: "Recogida y análisis de información policial.", foto: "informacionavarra.jpeg" },
+     { nombre: "Brigada de Protección Medioambiental", siglas: "", descripcion: "Vigilancia y protección del medio ambiente.", foto: "medioambientenavarra.jpeg" },
+     { nombre: "Brigada de Juego y Espectáculos", siglas: "", descripcion: "Control de la actividad de juego y de los espectáculos públicos.", foto: "juegonavarra.jpg" },
+     { nombre: "Brigada de Protección de Instalaciones y Detenidos", siglas: "", descripcion: "Seguridad de edificios del Gobierno de Navarra y custodia de detenidos.", foto: "instalacionesforal.webp" },
+     { nombre: "Brigada de Seguridad Privada y Sistemas", siglas: "", descripcion: "Inspección de seguridad privada y sistemas.", foto: "privadaforal.webp" },
+     { nombre: "Brigada de Comunicación y Enlace Operativo", siglas: "", descripcion: "Coordinación operativa de las unidades en servicio.", foto: "foraloficina.jpg" },
+     { nombre: "Comisarías territoriales", siglas: "", descripcion: "Seis comisarías con seguridad ciudadana de proximidad.", foto: "foralesnavarra.jpg" },
+     { nombre: "Grupo de Intervenciones Especiales", siglas: "GIE", descripcion: "La función principal del Grupo de Intervenciones Especiales (GIE) es ejecutar operaciones tácticas de alto riesgo dentro de Navarra que superan la capacidad o los medios de las patrullas convencionales de la Policía Foral", foto: "gienavarra.jpg" },
+     { nombre: "Brigada de Tráfico", siglas: "", descripcion: "Seguridad y vigilancia en toda las vías de la Comunidad de Navarra.", foto: "traficonavarra.jpeg" },
+   ],
+ },
+
+
+ {
+   id: "mossos",
+   grupo: "policial",
+   nombre: "Mossos d'Esquadra",
+   siglas: "",
+   lema: "Policia de la Generalitat de Catalunya",
+   color: "#00519e",
+   escudo: "mossoslogo.png",
+   foto: "mossosgeneral.jpeg",
+   descripcion:
+     "Policía integral de Cataluña, heredera de un cuerpo histórico fundado en 1719. Asume la seguridad " +
+     "ciudadana, el tráfico, la investigación criminal y el orden público en todo el territorio catalán.",
+   unidades: [
+     { nombre: "Àrea de Brigada Mòbil", siglas: "BRIMO", descripcion: "Antidisturbios. Orden público en entornos urbanos y grandes eventos.", foto: "brimoesquadra.jpg" },
+     { nombre: "Àrees Regionals de Recursos Operatius", siglas: "ARRO", descripcion: "Unidades de seguridad y orden público en cada región policial, también en entornos rurales y de costa.", foto: "arro.jpeg" },
+     { nombre: "Grup Especial d'Intervenció", siglas: "GEI", descripcion: "Unidad de élite para intervenciones de alto riesgo, detenciones peligrosas y protección de personas.", foto: "geicat.jpeg" },
+     { nombre: "Unitat Canina", siglas: "", descripcion: "Perros de detección y apoyo operativo.", foto: "caninacat.jpg" },
+     { nombre: "TEDAX", siglas: "", descripcion: "Desactivación de explosivos y artefactos peligrosos.", foto: "tedaxcat.png" },
+     { nombre: "Unitat de Drons", siglas: "", descripcion: "Operaciones con drones para vigilancia y apoyo a otras unidades.", foto: "dronscat.jpg" },
+     { nombre: "Mitjans Aeris", siglas: "", descripcion: "Helicópteros para vigilancia, rescate y apoyo.", foto: "helicat.png" },
+     { nombre: "Divisió d'Investigació Criminal", siglas: "DIC", descripcion: "Investigación de delitos graves, crimen organizado y delitos especializados.", foto: "criminalcat.jpeg" },
+     { nombre: "Policia Científica", siglas: "", descripcion: "Inspección ocular y análisis forenses.", foto: "cientificacat.jpeg" },
+     { nombre: "Trànsit", siglas: "", descripcion: "Seguridad vial y control del tráfico.", foto: "transitcat.jpg" },
+     { nombre: "Àrees Bàsiques Policials", siglas: "ABP", descripcion: "Comisarías de proximidad: seguridad ciudadana, atención y denuncias.", foto: "patrullascat.jpeg" },
+     { nombre: "Unitat de Subsòl", siglas: "US", descripcion: "Comisarías de proximidad: seguridad ciudadana, atención y denuncias.", foto: "subsolcat.jpeg" },
+     { nombre: "Agència de Ciberseguretat", siglas: "AC", descripcion: "Organismo creado para luchar y combatir con los ciberdelitos y ciberestafas.", foto: "ciberseguritat.jpg" },
+     { nombre: "Comisaria Central de Inteligencia", siglas: "CCI", descripcion: "Comisarías de inteligencia encargado de investigar delitos de crimer organizado y terrorismo.", foto: "inteligenciacat.jpeg" },
+   ],
+ },
+
+ {
+   id: "prisiones",
+   grupo: "policial",
+   nombre: "Cuerpo de Instituciones Penitenciarias",
+   siglas: "",
+   lema: "Servicio, custodia y humanidad",
+   color: "#000",
+   escudo: "penitenciariologo.svg",
+   foto: "uniformeprision.png",
+   descripcion:
+     "Los funcionarios de Instituciones Penitenciarias (II.PP.) son los empleados públicos encargados de garantizar la seguridad en los centros penitenciarios de España y trabajar para la reeducación y reinserción social de las personas privadas de libertad ",
+   unidades: [
+     { nombre: "Guardia de prisiones", siglas: "", descripcion: "Guardias que trabajan en interior protegiendo y salvaguardando a los reclusos internos.", foto: "funcionariapris.webp" },
+     { nombre: "Refuerzo prisiones", siglas: "", descripcion: "Son los mismos funcionarios del centro cuando hay que protegerse antes motines, revueltas o episodios muy violentos dentro.", foto: "refuerzopris.jpg" },
+
+   ],
+ },
+
+
+ /* ===================== FUERZAS ARMADAS ===================== */
+ /* Solo se incluyen las unidades de élite / operaciones especiales. */
+
+
+ {
+   id: "ejercito-tierra",
+   grupo: "militar",
+   nombre: "Ejército de Tierra",
+   siglas: "ET",
+   lema: "La fuerza terrestre de las Fuerzas Armadas",
+   color: "#4b5320",
+   escudo: "escudotierra.jpg",
+   foto: "ejercitotierra.jpeg",
+   descripcion:
+     "Rama terrestre de las Fuerzas Armadas. Aquí solo se listan sus unidades de élite y operaciones especiales, " +
+     "que se coordinan en el ámbito conjunto con el Mando Conjunto de Operaciones Especiales (MCOE).",
+   unidades: [
+     { nombre: "Mando de Operaciones Especiales", siglas: "MOE", descripcion: "Los «boinas verdes». Reconocimiento especial, acción directa y asistencia militar. Su núcleo es la Unidad de Operaciones Especiales (UOE).", foto: "moetierra.jpeg" },
+     { nombre: "GOE «Granada» II", siglas: "GOE", descripcion: "Grupo de Operaciones Especiales integrado en el MOE.", foto: "goegranada.jpg" },
+     { nombre: "GOE «Valencia» III", siglas: "GOE", descripcion: "Grupo de Operaciones Especiales integrado en el MOE.", foto: "goevalencia.webp" },
+     { nombre: "GOE «Maderal Oleaga» XIX", siglas: "GOE", descripcion: "Grupo de Operaciones Especiales integrado en el MOE.", foto: "oleaga.jpeg" },
+     { nombre: "Brigada Paracaidista «Almogávares» VI", siglas: "BRIPAC", descripcion: "Unidad aerotransportada de entrada en fuerza. Saltos en paracaídas y operaciones aeromóviles.", foto: "bripacet.jpeg" },
+     { nombre: "Brigada «Rey Alfonso XIII» II de la Legión", siglas: "BRILEG", descripcion: "Fuerza de élite de infantería ligera con proyección rápida; la Legión es una de las unidades más emblemáticas del Ejército.", foto: "brileget.webp" },
+     { nombre: "Bandera de Operaciones Especiales de la Legión", siglas: "BOEL", descripcion: "Unidad de operaciones especiales de la Legión.", foto: "boel.jpg" },
+   ],
+ },
+
+
+ {
+   id: "armada",
+   grupo: "militar",
+   nombre: "Armada Española",
+   siglas: "",
+   lema: "La fuerza naval de las Fuerzas Armadas",
+   color: "#0a2a5e",
+   escudo: "armadaescudo.jpeg",
+   foto: "armadaespañola.jpeg",
+   descripcion:
+     "Rama naval de las Fuerzas Armadas, con la Infantería de Marina como fuerza anfibia. Aquí solo se listan " +
+     "sus unidades de élite y operaciones especiales.",
+   unidades: [
+     { nombre: "Fuerza de Guerra Naval Especial", siglas: "FGNE", descripcion: "Operaciones especiales navales, con base en Cartagena. Nació en 2009 al unir la UOE y la Unidad Especial de Buceadores de Combate (UEBC).", foto: "fgne.jpg" },
+     { nombre: "Unidad Especial de Buceadores de Combate", siglas: "UEBC", descripcion: "Origen del buceo de combate de la Armada; hoy integrada en la FGNE.", foto: "uebc.jpg" },
+     { nombre: "Grupo de Apoyo Especializado en Operaciones Especiales", siglas: "GAES", descripcion: "Fuerza de Infantería de Marina especializada en apoyar operaciones especiales.", foto: "gaes.webp" },
+     { nombre: "Brigada de Infantería de Marina «Tercio de Armada»", siglas: "BRIMAR", descripcion: "Fuerza anfibia de la Armada, con base en San Fernando (Cádiz).", foto: "brimar.jpg" },
+   ],
+ },
+
+
+ {
+   id: "ejercito-aire",
+   grupo: "militar",
+   nombre: "Ejército del Aire y del Espacio",
+   siglas: "EA",
+   lema: "La fuerza aérea de las Fuerzas Armadas",
+   color: "#2e6fd1",
+   escudo: "airelogo.webp",
+   foto: "airespain.jpg",
+   descripcion:
+     "Rama aérea de las Fuerzas Armadas. Aquí solo se listan sus unidades de élite y de operaciones especiales.",
+   unidades: [
+     { nombre: "Escuadrón de Zapadores Paracaidistas", siglas: "EZAPAC", descripcion: "Unidad de operaciones especiales del Ejército del Aire: control de tráfico aéreo táctico, apoyo y rescate.", foto: "ezapac.jpg" },
+     { nombre: "Escuadrón de Apoyo al Despliegue Aéreo", siglas: "EADA", descripcion: "Preparación y apoyo de bases aéreas desplegables en operaciones.", foto: "eada.jpg" },
+     { nombre: "Servicio de Búsqueda y Salvamento", siglas: "SAR", descripcion: "Búsqueda y rescate, incluida la recuperación de personal.", foto: "saraire.jpeg" },
+   ],
+ },
+];
+ </script>
+
+
+ <!-- ======================================================================
+      PARTE 4 · LÓGICA (JavaScript)
+      Va después de los datos: el orden importa.
+      ====================================================================== -->
+ <script>
+/* =====================================================================
+  (PARTE 1)
+  Lee los datos de la PARTE 3 (variable CUERPOS) y construye la página.
+  No hace falta tocar esta sección para cambiar contenido.
+  ===================================================================== */
+
+
+/* ---------- Estado de la página ---------- */
+let grupoActivo = "todos";   // "todos" | "policial" | "militar"
+let textoBusqueda = "";      // texto que escribe el usuario
+
+
+/* ---------- Funciones de ayuda ---------- */
+
+
+// Crea un elemento HTML de forma abreviada.
+// crear("p", "clase-css", "texto")
+function crear(etiqueta, clase, texto) {
+ const nodo = document.createElement(etiqueta);
+ if (clase) nodo.className = clase;
+ if (texto) nodo.textContent = texto;
+ return nodo;
+}
+
+
+// Quita acentos y pasa a minúsculas para buscar sin importar tildes.
+function normalizar(texto) {
+ return (texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+
+// Devuelve una <img> si hay ruta, o un hueco con texto si no la hay.
+function crearFoto(ruta, descripcion, textoHueco) {
+ if (ruta) {
+   const img = document.createElement("img");
+   img.src = ruta;
+   img.alt = descripcion;
+   img.loading = "lazy";
+   return img;
+ }
+ return crear("div", "hueco-foto", textoHueco);
+}
+
+
+/* ---------- Construcción de piezas ---------- */
+
+
+function crearUnidad(unidad, cuerpo) {
+ const tarjeta = crear("article", "unidad");
+
+
+ const foto = crear("div", "unidad__foto");
+ foto.appendChild(crearFoto(unidad.foto, unidad.nombre, "Foto aquí"));
+ tarjeta.appendChild(foto);
+
+
+ const cuerpoTarjeta = crear("div", "unidad__cuerpo");
+ if (unidad.siglas) cuerpoTarjeta.appendChild(crear("span", "unidad__siglas", unidad.siglas));
+ cuerpoTarjeta.appendChild(crear("h4", "unidad__nombre", unidad.nombre));
+ cuerpoTarjeta.appendChild(crear("p", "unidad__descripcion", unidad.descripcion));
+ tarjeta.appendChild(cuerpoTarjeta);
+
+
+ return tarjeta;
+}
+
+
+function crearCuerpo(cuerpo) {
+ const seccion = crear("article", "cuerpo");
+ seccion.id = cuerpo.id;
+ seccion.style.setProperty("--acento", cuerpo.color); // color propio de cada cuerpo
+
+
+ // Cabecera: foto grande + escudo + texto
+ const cabecera = crear("div", "cuerpo__cabecera");
+
+
+ const foto = crear("div", "cuerpo__foto");
+ foto.appendChild(crearFoto(cuerpo.foto, cuerpo.nombre, "Foto de " + cuerpo.nombre + " aquí"));
+ cabecera.appendChild(foto);
+
+
+ const datos = crear("div", "cuerpo__datos");
+ const escudo = crear("div", "cuerpo__escudo");
+ escudo.appendChild(crearFoto(cuerpo.escudo, "Escudo de " + cuerpo.nombre, "Escudo"));
+ datos.appendChild(escudo);
+
+
+ const texto = crear("div");
+ const titulo = crear("h3", "cuerpo__titulo", cuerpo.nombre);
+ if (cuerpo.siglas) titulo.appendChild(crear("span", "cuerpo__siglas", cuerpo.siglas));
+ texto.appendChild(titulo);
+ texto.appendChild(crear("p", "cuerpo__lema", cuerpo.lema));
+ texto.appendChild(crear("p", "cuerpo__descripcion", cuerpo.descripcion));
+ datos.appendChild(texto);
+ cabecera.appendChild(datos);
+ seccion.appendChild(cabecera);
+
+
+ // Unidades (ya filtradas por la búsqueda)
+ const unidades = unidadesVisibles(cuerpo);
+ const bloque = crear("div", "cuerpo__unidades");
+ bloque.appendChild(crear("h4", "cuerpo__subtitulo", "Unidades (" + unidades.length + ")"));
+ const rejilla = crear("div", "rejilla");
+ unidades.forEach(u => rejilla.appendChild(crearUnidad(u, cuerpo)));
+ bloque.appendChild(rejilla);
+ seccion.appendChild(bloque);
+
+
+ return seccion;
+}
+
+
+/* ---------- Búsqueda ---------- */
+
+
+// Devuelve las unidades que coinciden con el texto buscado.
+// Si el texto coincide con el nombre del cuerpo, se muestran todas sus unidades.
+function unidadesVisibles(cuerpo) {
+ const q = normalizar(textoBusqueda.trim());
+ if (!q) return cuerpo.unidades;
+ if (normalizar(cuerpo.nombre + " " + cuerpo.siglas).includes(q)) return cuerpo.unidades;
+ return cuerpo.unidades.filter(u =>
+   normalizar(u.nombre + " " + u.siglas + " " + u.descripcion).includes(q)
+ );
+}
+
+
+/* ---------- Pintado de la página ---------- */
+
+
+function pintar() {
+ const listas = {
+   policial: document.getElementById("lista-policial"),
+   militar: document.getElementById("lista-militar"),
+ };
+ Object.values(listas).forEach(l => (l.innerHTML = ""));
+
+
+ let total = 0;
+
+
+ CUERPOS.forEach(cuerpo => {
+   if (grupoActivo !== "todos" && cuerpo.grupo !== grupoActivo) return;
+   if (unidadesVisibles(cuerpo).length === 0) return;
+   listas[cuerpo.grupo].appendChild(crearCuerpo(cuerpo));
+   total++;
+ });
+
+
+ // Oculta el grupo entero si no tiene nada que mostrar
+ Object.keys(listas).forEach(grupo => {
+   document.getElementById("seccion-" + grupo).hidden = listas[grupo].children.length === 0;
+ });
+ document.getElementById("sin-resultados").hidden = total > 0;
+}
+
+
+// Menú superior: un enlace por cada cuerpo
+function pintarMenu() {
+ const menu = document.getElementById("menu");
+ CUERPOS.forEach(cuerpo => {
+   const enlace = crear("a", "", cuerpo.nombre);
+   enlace.href = "#" + cuerpo.id;
+   menu.appendChild(enlace);
+ });
+}
+
+
+/* ---------- Eventos ---------- */
+
+
+document.querySelectorAll(".filtro").forEach(boton => {
+ boton.addEventListener("click", () => {
+   document.querySelectorAll(".filtro").forEach(b => b.classList.remove("activo"));
+   boton.classList.add("activo");
+   grupoActivo = boton.dataset.grupo;
+   pintar();
+ });
+});
+
+
+document.getElementById("buscador").addEventListener("input", evento => {
+ textoBusqueda = evento.target.value;
+ pintar();
+});
+
+
+/* ---------- Arranque ---------- */
+pintarMenu();
+pintar();
+ </script>
+</body>
+</html>
+
+
+
